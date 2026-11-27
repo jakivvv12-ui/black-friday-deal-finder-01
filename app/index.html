@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealSift — Black Friday deals, checked and sifted</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">DS</span>
+      <div>
+        <h1>DealSift</h1>
+        <p>Black Friday deals, checked and sifted</p>
+      </div>
+    </div>
+    <div class="header-stats" id="header-stats"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="toolbar" aria-label="Search and filters">
+    <label class="field field-search">
+      <span>Search deals</span>
+      <input id="search-input" type="search" placeholder="Try Sony, Ryzen, air fryer…" autocomplete="off">
+    </label>
+    <label class="field">
+      <span>Category</span>
+      <select id="category-select"></select>
+    </label>
+    <label class="field">
+      <span>Store</span>
+      <select id="store-select"></select>
+    </label>
+    <label class="field">
+      <span>Minimum discount</span>
+      <select id="discount-select">
+        <option value="0">Any discount</option>
+        <option value="20">20% or more</option>
+        <option value="30">30% or more</option>
+        <option value="40">40% or more</option>
+        <option value="50">50% or more</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>Sort by</span>
+      <select id="sort-select">
+        <option value="score">Best deal score</option>
+        <option value="discount">Biggest discount</option>
+        <option value="price">Lowest price</option>
+        <option value="saving">Biggest saving ($)</option>
+      </select>
+    </label>
+  </section>
+
+  <section class="results-head">
+    <h2 id="results-title">Best deals first</h2>
+    <p id="results-count"></p>
+  </section>
+
+  <section id="deal-grid" class="deal-grid" aria-live="polite"></section>
+  <p id="empty-state" class="empty-state" hidden>No deals match those filters. Loosen the discount or clear the search to see more.</p>
+
+  <section class="method">
+    <h2>How to read these deals</h2>
+    <div class="method-grid">
+      <div>
+        <h3>Checked, with a source</h3>
+        <p>Every price was read on 27 Nov 2026 at 13:25 WIB, either on the store page itself or in a deals roundup that names the store. Each card says where its price was read.</p>
+      </div>
+      <div>
+        <h3>Honest verdicts</h3>
+        <p><strong>New low</strong> means a source reports a lowest-seen price. <strong>Strong price</strong> is a deep cut on a current product. <strong>Routine sale</strong> is a normal seasonal cut. <strong>Inflated MSRP</strong> warns that the big percentage rests on a lofty list price.</p>
+      </div>
+      <div>
+        <h3>Deal score</h3>
+        <p>The score blends discount depth, dollars saved, and the verdict, so a modest cut on a rarely discounted product can outrank a flashy percentage on an inflated list price.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Prices change fast during Black Friday week. Confirm the final price at the store before you buy. DealSift lists prices in US dollars as read at check time.</p>
+  </div>
+</footer>
+
+<dialog id="deal-dialog" class="deal-dialog">
+  <div id="dialog-body"></div>
+</dialog>
+</body>
+</html>
